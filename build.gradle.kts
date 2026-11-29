@@ -9,7 +9,7 @@ plugins {
     kotlin("jvm") version "2.4.21" apply false
     kotlin("plugin.spring") version "2.4.21" apply false
     kotlin("plugin.jpa") version "2.4.21" apply false
-    id("org.springframework.boot") version "3.5.13" apply false
+    id("org.springframework.boot") version "3.5.16" apply false
     id("io.spring.dependency-management") version "1.1.7" apply false
 }
 
@@ -75,8 +75,8 @@ configure(subprojects.filter { it.name.startsWith("service-") }) {
         "testImplementation"("org.springframework.security:spring-security-test")
         // 테스트 DB: Docker 없이 프로세스로 띄우는 PostgreSQL (운영과 같은 17, pg_trgm 포함)
         "testImplementation"("io.zonky.test:embedded-database-spring-test:2.8.0")
-        "testImplementation"("io.zonky.test:embedded-postgres:2.2.2")
-        "testImplementation"(platform("io.zonky.test.postgres:embedded-postgres-binaries-bom:17.11.0"))
+        "testImplementation"("io.zonky.test:embedded-postgres:2.2.3")
+        "testImplementation"(platform("io.zonky.test.postgres:embedded-postgres-binaries-bom:17.12.0"))
         // 기본은 amd64 바이너리만 들어 있어 Apple Silicon 과 ARM 리눅스에서는 에뮬레이션으로 돈다
         "testRuntimeOnly"("io.zonky.test.postgres:embedded-postgres-binaries-darwin-arm64v8")
         "testRuntimeOnly"("io.zonky.test.postgres:embedded-postgres-binaries-linux-arm64v8")
